@@ -1,0 +1,6 @@
+{
+  "name": "PriceLens AI",
+  "description": "AI-powered product recognition and smart price comparison engine. Upload any product image and instantly find the cheapest price online.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

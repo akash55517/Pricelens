@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profiles with optional metadata and created date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth User UID string"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's registered email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of profile creation"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "SearchItem": {
+      "title": "Search Item",
+      "description": "Represents an image analysis and price search record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "color": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "results": {
+          "type": "array",
+          "description": "List of price comparison items found across platforms"
+        }
+      },
+      "required": ["id", "userId", "productName", "timestamp"]
+    },
+    "WishlistItem": {
+      "title": "Wishlist Item",
+      "description": "A saved e-commerce product that the user wants to keep track of.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "brand": { "type": "string" },
+        "price": { "type": "number" },
+        "retailer": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "originalImageUrl": { "type": "string" },
+        "url": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productName", "price", "createdAt"]
+    },
+    "PriceAlert": {
+      "title": "Price Alert",
+      "description": "Active alert configured by a user for a specific target price drop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "brand": { "type": "string" },
+        "initialPrice": { "type": "number" },
+        "targetPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "retailer": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productName", "targetPrice", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Main user collection mapping each user to their details"
+    },
+    "/searches/{searchId}": {
+      "schema": "SearchItem",
+      "description": "Contains historical price listings compiled via vision scans"
+    },
+    "/wishlist/{wishlistId}": {
+      "schema": "WishlistItem",
+      "description": "Stores user shopping lists saved directly from search results"
+    },
+    "/price_alerts/{alertId}": {
+      "schema": "PriceAlert",
+      "description": "Tracks price threshold notifications configured by users"
+    }
+  }
+}
